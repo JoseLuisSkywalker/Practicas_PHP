@@ -1,8 +1,8 @@
 <?php
-  if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-  }
+require '../backend/scripts/autenticacion.php';
+// aquí va toda la lógica PHP de la página (consultas, etc.)
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,8 +20,7 @@
    
 </head>
 <body>
-
-  <?php require_once('menu_principal.php'); ?>
+  <?php include '../frontend/navbar.php'; ?>
 
   <div class="container"
     style="display: <?php echo (isset($_SESSION['insercion_correcta']) && $_SESSION['insercion_correcta'] === true) ? 'block' : 'none' ?>;"

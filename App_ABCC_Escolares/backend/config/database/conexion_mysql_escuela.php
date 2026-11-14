@@ -1,30 +1,49 @@
 <?php
 
-    //PDO
-    //$pdo = new PDO("mysql:host=localhost;dbname=escuela", "root", "");
+// Código para Hosting
+/*
+class ConexionBDEscuela {
+    private $conexion;
+    private $host = "fdb1028.awardspace.net";
+    private $port = "3306";
+    private $usuario = "TU_USUARIO";
+    private $password = "TU_PASSWORD";
+    private $bd = "TU_BD";
 
-    class ConexionBDEscuela {
-        private $conexion;
-        private $host = "localhost:3306";
-        private $usuario = "joseluis";
-        private $password = "joseluis";
-        private $bd = "BD_Escuela_Web_2026";
-    
-
-    public function __construct(){
-        $this->conexion = mysqli_connect($this->host, $this->usuario, $this->password, $this->bd);
-
-        if(!$this->conexion){
-            die("Error al conectar a la base de datos: " . mysqli_connect_error());
-        } else {
-            //echo "Conexión exitosa a la base de datos desde conexion";
-        }
+    public function __construct() {
+        $this->conexion = new PDO(
+            "mysql:host=$this->host;port=$this->port;dbname=$this->bd;charset=utf8mb4",
+            $this->usuario,
+            $this->password,
+            [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
+        );
     }
 
-
-    public function getConexion(){
+    public function getConexion() {
         return $this->conexion;
     }
+}
+*/
 
+// Código para local mediante XAMPP
+class ConexionBDEscuela {
+    private $conexion;
+    private $host = "localhost:3306";
+    private $usuario = "joseluis";
+    private $password = "joseluis";
+    private $bd = "BD_Escuela_Web_2026";
+
+    public function __construct() {
+        $this->conexion = new PDO(
+            "mysql:host=$this->host;dbname=$this->bd;charset=utf8mb4",
+            $this->usuario,
+            $this->password,
+            [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
+        );
     }
+
+    public function getConexion() {
+        return $this->conexion;
+    }
+}
 ?>

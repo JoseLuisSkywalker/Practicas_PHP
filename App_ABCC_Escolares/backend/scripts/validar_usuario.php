@@ -13,7 +13,7 @@ $con = new ConexionBDEscuela();
 $conexion = $con->getConexion();
 
 if ($conexion) {
-    $stmt = mysqli_prepare($conexion, "SELECT 1 FROM usuarios WHERE usuario = ? AND password = ?");
+    $stmt = mysqli_prepare($conexion, "SELECT * FROM Usuarios WHERE usuario = ? AND password = ?");
     mysqli_stmt_bind_param($stmt, "ss", $user_cifrado, $pass_cifrada);
     mysqli_stmt_execute($stmt);
     $res = mysqli_stmt_get_result($stmt);
