@@ -36,7 +36,7 @@ try {
                 $alumno->getFechaNacimiento(),
                 $alumno->getSemestre(),
                 $alumno->getCarrera()
-            ]);
+            ]); 
         }
     }
 } catch (Throwable $e) {

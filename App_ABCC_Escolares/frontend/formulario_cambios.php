@@ -12,76 +12,75 @@
 </head>
 <body>
     
-  <?php
-    require_once __DIR__ . '/../backend/controllers/alumno_dao.php';
+    <?php
+        require_once __DIR__ . '/../backend/controllers/alumno_dao.php';
 
-    if (!isset($_GET['nc'])) {
-    exit('No se recibió el número de control.');
-    }
+        if (!isset($_GET['nc'])) {
+            exit('No se recibió el número de control.');
+        }
 
-    $nc = $_GET['nc'];
+        $nc = $_GET['nc'];
 
-    $alumnoDAO = new AlumnoDAO();
+        $alumnoDAO = new AlumnoDAO();
 
-   
+        $datos = $alumnoDAO->consultarAlumno($nc);
 
-    $datos = $alumnoDAO->consultarAlumno($nc);
+        $alumno = $datos->fetch(PDO::FETCH_ASSOC);
 
-    $alumno = mysqli_fetch_assoc($datos);
-
-    if (!$alumno) {
-    exit('No se encontró el alumno.');
-    }
-  ?>
+        if (!$alumno) {
+            exit('No se encontró el alumno.');
+        }
+    ?>
 
     <div class="container">
         <form action="../backend/scripts/procesar_cambios.php" method="POST">
-  <div class="form-row">
-    <div class="form-group col-md-6">
-      <label for="caja_num_control">Numero de control:</label>
-      <input type="text" class="form-control" name = "caja_num_control" id="caja_num_control" placeholder="Numero de Control"
-      value="<?= htmlspecialchars($alumno['Num_Control']) ?>">
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label for="caja_num_control">Numero de control:</label>
+                    <input type="text" class="form-control" name="caja_num_control" id="caja_num_control" placeholder="Numero de Control"
+                    value="<?= htmlspecialchars($alumno['Num_Control']) ?>">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="caja_nombre">Nombre:</label>
+                <input type="text" class="form-control" name="caja_nombre" id="caja_nombre" placeholder="Nombre"
+                value="<?= htmlspecialchars($alumno['Nombre']) ?>">
+            </div>
+
+            <div class="form-group">
+                <label for="caja_primer_ap">Primer Apellido</label>
+                <input type="text" class="form-control" name="caja_primer_ap" id="caja_primer_ap" placeholder="Primer Apellido"
+                value="<?= htmlspecialchars($alumno['Primer_Ap']) ?>">
+            </div>
+
+            <div class="form-group">
+                <label for="caja_segundo_ap">Segundo Apellido</label>
+                <input type="text" class="form-control" name="caja_segundo_ap" id="caja_segundo_ap" placeholder="Segundo Apellido"
+                value="<?= htmlspecialchars($alumno['Segundo_Ap']) ?>">
+            </div>
+            
+            <div class="form-group">
+                <label for="caja_fecha_nac">Fecha naciento</label>
+                <input type="text" class="form-control" name="caja_fecha_nac" id="caja_fecha_nac" placeholder="0000/00/00"
+                value="<?= htmlspecialchars($alumno['Fecha_Nac']) ?>">
+            </div>
+            
+            <div class="form-group">
+                <label for="caja_semestre">Semestre</label>
+                <input type="text" class="form-control" name="caja_semestre" id="caja_semestre" placeholder="7"
+                value="<?= htmlspecialchars($alumno['Semestre']) ?>">
+            </div>
+
+            <div class="form-group">
+                <label for="caja_carrera">Carrera</label>
+                <input type="text" class="form-control" name="caja_carrera" id="caja_carrera" placeholder="ISC"
+                value="<?= htmlspecialchars($alumno['Carrera']) ?>">
+            </div>
+
+            <button type="submit" class="btn btn-primary">EDITAR</button>
+        </form>
     </div>
-    
-  </div>
-  <div class="form-group">
-    <label for="caja_nombre">Nombre:</label>
-    <input type="text" class="form-control" name="caja_nombre" id="caja_nombre" placeholder="Nombre"
-    value="<?= htmlspecialchars($alumno['Nombre']) ?>">
-  </div>
-  <div class="form-group">
-    <label for="caja_primer_ap">Primer Apellido</label>
-    <input type="text" class="form-control" name="caja_primer_ap" id="caja_primer_ap" placeholder="Primer Apellido"
-    value="<?= htmlspecialchars($alumno['Primer_Ap']) ?>">
-  </div>
-  <div class="form-group">
-    <label for="caja_segundo_ap">Segundo Apellido</label>
-    <input type="text" class="form-control" name="caja_segundo_ap" id="caja_segundo_ap" placeholder="Segundo Apellido"
-    value="<?= htmlspecialchars($alumno['Segundo_Ap']) ?>">
-  </div>
-  
-  <div class="form-group">
-    <label for="caja_fecha_nac">Fecha naciento</label>
-    <input type="text" class="form-control" name="caja_fecha_nac" id="caja_fecha_nac" placeholder="0000/00/00"
-    value="<?= htmlspecialchars($alumno['Fecha_Nac']) ?>">
-  </div>
-  
-  <div class="form-group">
-    <label for="caja_semestre">Semestre</label>
-    <input type="text" class="form-control" name="caja_semestre" id="caja_semestre" placeholder="7"
-    value="<?= htmlspecialchars($alumno['Semestre']) ?>">
-  </div>
-
-  <div class="form-group">
-    <label for="caja_carrera">Carrera</label>
-    <input type="text" class="form-control" name="caja_carrera" id="caja_carrera" placeholder="ISC"
-    value="<?= htmlspecialchars($alumno['Carrera']) ?>">
-  </div>
-
-  <button type="submit" class="btn btn-primary">EDITAR</button>
-</form>
-    </div>
-
 
 </body>
 </html>

@@ -1,14 +1,14 @@
 <?php
 
 // Código para Hosting
-/*
+
 class ConexionBDEscuela {
     private $conexion;
     private $host = "fdb1028.awardspace.net";
     private $port = "3306";
-    private $usuario = "TU_USUARIO";
-    private $password = "TU_PASSWORD";
-    private $bd = "TU_BD";
+    private $usuario = "4784903_abcce";
+    private $password = "Boom_Boom8";
+    private $bd = "4784903_abcce";
 
     public function __construct() {
         $this->conexion = new PDO(
@@ -23,9 +23,12 @@ class ConexionBDEscuela {
         return $this->conexion;
     }
 }
-*/
+
+
+
 
 // Código para local mediante XAMPP
+/*
 class ConexionBDEscuela {
     private $conexion;
     private $host = "localhost:3306";
@@ -46,4 +49,5 @@ class ConexionBDEscuela {
         return $this->conexion;
     }
 }
+*/ 
 ?>

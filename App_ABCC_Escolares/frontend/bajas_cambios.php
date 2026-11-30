@@ -7,77 +7,95 @@ require '../backend/scripts/autenticacion.php';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
         crossorigin="anonymous"></script>
-    
+
     <title>Gestion de Registros</title>
 </head>
 <body>
-     <?php include '../frontend/navbar.php'; ?>
+
+    <?php include '../frontend/navbar.php'; ?>
 
     <div class="container">
 
+        <h3>Listado de Alumnos</h3>
 
-    <h3>Listado de Alumnos</h3>
+        <?php
 
-    <?php  
-        //include_once('../backend/controllers/alumno_dao.php');
-        require_once __DIR__ . '/../backend/controllers/alumno_dao.php';
-        $alumnoDAO = new AlumnoDAO();
+            require_once __DIR__ . '/../backend/controllers/alumno_dao.php';
 
-        $q = trim($_GET['q'] ?? '');
+            $alumnoDAO = new AlumnoDAO();
 
-        $datos = ($q !== '')
-            ? $alumnoDAO->buscarAlumnos($q)
-            : $alumnoDAO->mostrarAlumnos('x');
+            $q = trim($_GET['q'] ?? '');
 
-        if (isset($_GET['nc'])) {
-            $nc = $_GET['nc'];
+            $datos = ($q !== '')
+                ? $alumnoDAO->buscarAlumnos($q)
+                : $alumnoDAO->mostrarAlumnos('x');
 
-            $resultado = $alumnoDAO->consultarAlumno($nc);
-            $alumno = mysqli_fetch_assoc($resultado);
-        }
-        
-     
-        echo '<form class="d-flex my-3" style="max-width: 500px;" action="bajas_cambios.php" method="GET">';
-        echo '<input class="form-control me-2" type="search" name="q" value="' . htmlspecialchars($q) . '" placeholder="Buscar por nc o nombre" aria-label="Search">';
-        echo '<button class="btn btn-outline-success" type="submit">Buscar</button>';
-        echo '</form>';
+            if (isset($_GET['nc'])) {
 
+                $nc = $_GET['nc'];
 
-        $i = 0;
-        if(mysqli_num_rows($datos) == 0){
-            echo "No se encontraron registros";
-        }else{
+                $resultado = $alumnoDAO->consultarAlumno($nc);
 
-            echo '<div class= "container">';
-            echo '<table class="table">';
-            echo '<thead>';
-            echo '<tr>';
-                echo '<th scope="col">No. </th>';
-                echo '<th scope="col">Num. Control. </th>';
-                echo '<th scope="col">Nombre. </th>';
-                echo '<th scope="col">Primer_Ap. </th>';
-                echo '<th scope="col">Segundo_Ap. </th>';
-                echo '<th scope="col">ACCIONES </th>';
-            echo '</tr>';
-            echo '</thead>';
+                $alumno = $resultado->fetch(PDO::FETCH_ASSOC);
 
-            echo '<tbody>';
+            }
 
-            while($fila = mysqli_fetch_assoc($datos)){
-                $i++;
-                printf( "<tr> <td>" . $i . "</td>
-                              <td>".$fila['Num_Control']."</td>
-                              <td>".$fila['Nombre']."</td>
-                              <td>".$fila['Primer_Ap']."</td>
-                              <td>".$fila['segundo_ap']."</td>
+            echo '<form class="d-flex my-3" style="max-width: 500px;" action="bajas_cambios.php" method="GET">';
 
-                              <td>
+            echo '<input class="form-control me-2" type="search" name="q" value="' . htmlspecialchars($q) . '" placeholder="Buscar por nc o nombre" aria-label="Search">';
+
+            echo '<button class="btn btn-outline-success" type="submit">Buscar</button>';
+
+            echo '</form>';
+
+            $i = 0;
+
+            if (count($datos) == 0) {
+
+                echo "No se encontraron registros";
+
+            } else {
+
+                echo '<div class="container">';
+
+                echo '<table class="table">';
+
+                echo '<thead>';
+
+                echo '<tr>';
+
+                    echo '<th scope="col">No. </th>';
+                    echo '<th scope="col">Num. Control. </th>';
+                    echo '<th scope="col">Nombre. </th>';
+                    echo '<th scope="col">Primer_Ap. </th>';
+                    echo '<th scope="col">Segundo_Ap. </th>';
+                    echo '<th scope="col">ACCIONES </th>';
+
+                echo '</tr>';
+
+                echo '</thead>';
+
+                echo '<tbody>';
+
+                foreach ($datos as $fila) {
+
+                    $i++;
+
+                    printf(
+                        "<tr>
+                            <td>" . $i . "</td>
+                            <td>" . htmlspecialchars($fila['Num_Control']) . "</td>
+                            <td>" . htmlspecialchars($fila['Nombre']) . "</td>
+                            <td>" . htmlspecialchars($fila['Primer_Ap']) . "</td>
+                            <td>" . htmlspecialchars($fila['segundo_ap']) . "</td>
+
+                            <td>
                                 <button type='button'
                                         class='btn btn-primary btn-sm btn-detalles'
                                         data-bs-toggle='modal'
@@ -91,113 +109,135 @@ require '../backend/scripts/autenticacion.php';
 
                                 <a href='../backend/scripts/procesar_baja.php?nc=%s'
                                 class='btn btn-danger btn-sm'>ELIMINAR</a>
-                              </td>
-                              </tr>"
-                 , rawurlencode($fila['Num_Control']), rawurlencode($fila['Num_Control']), rawurlencode($fila['Num_Control']));
+                            </td>
+                        </tr>",
+
+                        rawurlencode($fila['Num_Control']),
+                        rawurlencode($fila['Num_Control']),
+                        rawurlencode($fila['Num_Control'])
+                    );
 
                 }
-                $i=0;
+
                 echo "</tbody>";
+
                 echo "</table>";
+
                 echo "</div>";
+
             }
-        
 
-    ?>
+        ?>
 
+        <div class="modal fade" id="modalDetalles" tabindex="-1" aria-hidden="true">
 
+            <div class="modal-dialog">
 
-    
-    <div class="modal fade" id="modalDetalles" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
+                <div class="modal-content">
 
-                <div class="modal-header">
-                    <h5 class="modal-title">Detalles del alumno</h5>
-                    <button type="button" class="btn-close"
-                            data-bs-dismiss="modal"
-                            aria-label="Cerrar"></button>
-                </div>
+                    <div class="modal-header">
 
-                <div class="modal-body">
-                    <p><strong>Número de control:</strong> <span id="nc"></span></p>
-                    <p><strong>Nombre:</strong> <span id="nombre"></span></p>
-                    <p><strong>Primer apellido:</strong> <span id="primerAp"></span></p>
-                    <p><strong>Segundo apellido:</strong> <span id="segundoAp"></span></p>
-                    <p><strong>Fecha de nacimiento:</strong> <span id="fechaNac"></span></p>
-                    <p><strong>Semestre:</strong> <span id="semestre"></span></p>
-                    <p><strong>Carrera:</strong> <span id="carrera"></span></p>
-                </div>
+                        <h5 class="modal-title">Detalles del alumno</h5>
 
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary"
-                            data-bs-dismiss="modal">
-                        Cerrar
-                    </button>
+                        <button type="button" class="btn-close"
+                                data-bs-dismiss="modal"
+                                aria-label="Cerrar"></button>
+
+                    </div>
+
+                    <div class="modal-body">
+
+                        <p><strong>Número de control:</strong> <span id="nc"></span></p>
+                        <p><strong>Nombre:</strong> <span id="nombre"></span></p>
+                        <p><strong>Primer apellido:</strong> <span id="primerAp"></span></p>
+                        <p><strong>Segundo apellido:</strong> <span id="segundoAp"></span></p>
+                        <p><strong>Fecha de nacimiento:</strong> <span id="fechaNac"></span></p>
+                        <p><strong>Semestre:</strong> <span id="semestre"></span></p>
+                        <p><strong>Carrera:</strong> <span id="carrera"></span></p>
+
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <button type="button" class="btn btn-secondary"
+                                data-bs-dismiss="modal">
+                            Cerrar
+                        </button>
+
+                    </div>
+
                 </div>
 
             </div>
+
         </div>
-    </div>
 
-    <script>
-    document.querySelectorAll('.btn-detalles').forEach(boton => {
+        <script>
 
-        boton.addEventListener('click', async function () {
+            document.querySelectorAll('.btn-detalles').forEach(boton => {
 
-            const nc = this.dataset.nc;
+                boton.addEventListener('click', async function () {
 
-            try {
-                const respuesta = await fetch(
-                    '../backend/scripts/procesar_consultas.php?nc='
-                    + encodeURIComponent(nc)
-                );
+                    const nc = this.dataset.nc;
 
-                const alumno = await respuesta.json();
+                    try {
 
-                if (alumno.error) {
-                    alert(alumno.error);
-                    return;
-                }
+                        const respuesta = await fetch(
+                            '../backend/scripts/procesar_consultas.php?nc='
+                            + encodeURIComponent(nc)
+                        );
 
-                document.getElementById('nc').textContent =
-                    alumno.Num_Control ?? '';
+                        const alumno = await respuesta.json();
 
-                document.getElementById('nombre').textContent =
-                    alumno.Nombre ?? '';
+                        if (alumno.error) {
 
-                document.getElementById('primerAp').textContent =
-                    alumno.Primer_Ap ?? '';
+                            alert(alumno.error);
+                            return;
 
-                document.getElementById('segundoAp').textContent =
-                    alumno.Segundo_Ap ?? '';
+                        }
 
-                document.getElementById('fechaNac').textContent =
-                    alumno.Fecha_Nac ?? '';
+                        document.getElementById('nc').textContent =
+                            alumno.Num_Control ?? '';
 
-                document.getElementById('semestre').textContent =
-                    alumno.Semestre ?? '';
+                        document.getElementById('nombre').textContent =
+                            alumno.Nombre ?? '';
 
-                document.getElementById('carrera').textContent =
-                    alumno.Carrera ?? '';
+                        document.getElementById('primerAp').textContent =
+                            alumno.Primer_Ap ?? '';
 
-                const elementoModal =
-                    document.getElementById('modalDetalles');
+                        document.getElementById('segundoAp').textContent =
+                            alumno.Segundo_Ap ?? '';
 
-                const modal =
-                    bootstrap.Modal.getOrCreateInstance(elementoModal);
+                        document.getElementById('fechaNac').textContent =
+                            alumno.Fecha_Nac ?? '';
 
-                modal.show();
+                        document.getElementById('semestre').textContent =
+                            alumno.Semestre ?? '';
 
-            } catch (error) {
-                console.error(error);
-                alert('Ocurrió un error al consultar al alumno.');
-            }
+                        document.getElementById('carrera').textContent =
+                            alumno.Carrera ?? '';
 
-        });
+                        const elementoModal =
+                            document.getElementById('modalDetalles');
 
-    });
-    </script>
+                        const modal =
+                            bootstrap.Modal.getOrCreateInstance(elementoModal);
+
+                        modal.show();
+
+                    } catch (error) {
+
+                        console.error(error);
+
+                        alert('Ocurrió un error al consultar al alumno.');
+
+                    }
+
+                });
+
+            });
+
+        </script>
 
     </div>
 

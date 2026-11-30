@@ -11,18 +11,27 @@ if (isset($_GET['nc'])) {
     $nc = $_GET['nc'];
 
     $resultado = $alumnoDAO->consultarAlumno($nc);
-    $alumno = mysqli_fetch_assoc($resultado);
+
+    $alumno = $resultado->fetch(PDO::FETCH_ASSOC);
 
     if ($alumno) {
+
         echo json_encode($alumno, JSON_UNESCAPED_UNICODE);
+
     } else {
+
         echo json_encode([
             'error' => 'No se encontró al alumno'
         ]);
+
     }
 
 } else {
+
     echo json_encode([
         'error' => 'No se recibió el número de control'
     ]);
+
 }
+
+?>
